@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container" id="product-container"></div>
+
+</body>
+</html>
+
+  <script src="script.js"></script>
+  <script>
+
+    let container = document.getElementById('product-container');
+    async function displayProd() {
+      try {
+        let res = await fetch('https://dummyjson.com/products');
+        let data = await res.json()
+        container.innerHTML = ''
+
+        data.products.forEach((product, i) => {
+          container.innerHTML += `
+            <div class="card">
+              <div class="imgBx">
+                <img src="${product.images[0]}" alt="${product.title}" style="width: 200px;"/>
+              </div>
+              <div class="contentBx">
+                <h2>${product.title}</h2>
+                <a href="see-more.html?index=${i}" class="btn">See More</a>
+              </div>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = "<h2>An error occured. Please refresh the page.</h2>"
+      }
+    }
+    displayProd()
+  </script>
+
+
